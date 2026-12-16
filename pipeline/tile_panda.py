@@ -7,8 +7,10 @@ smaller than the level-1 width and height. A tile with level-1 origin (x, y) is 
 read_region((4 * x, 4 * y), 1, (TILE, TILE)); read_region fills the part of an overhanging tile outside the
 slide with black. In slides whose level-1 dimensions are not exactly a quarter of the level-0 dimensions
 (downsample 4.0002 to 4.0006, Radboudumc scanner) this location maps to a fractional level-1 offset and OpenSlide
-resamples the tile; the resampling differs slightly between OpenSlide builds, so a few per cent of the tile files
-of these slides are not byte-identical across builds although the tile set is. Tiles are visited in row-major
+resamples the tile. The arithmetic of this resampling depends on the processor: on x86-64, the architecture of
+the original run, the regenerated files are byte-identical to the paper's; on an ARM processor about one per cent
+of the tile files of these slides differ in a few pixel values, although the tile set is the same. Tiles are
+visited in row-major
 order (rows from top to bottom, tiles from left to right within a row); a tile is discarded when more than
 WHITE_MAX of its pixels are brighter than WHITE_LEVEL in grayscale (Pillow mode "L"); the first MAX_TILES tiles
 that pass are kept. Tiles are written as JPEG (quality JPEG_QUALITY, 4:2:0 chroma subsampling, Pillow defaults):
